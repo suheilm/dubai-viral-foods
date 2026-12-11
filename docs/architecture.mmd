@@ -1,0 +1,34 @@
+flowchart TD
+    visitor(["Visitor's browser"])
+
+    subgraph app["Streamlit app (app.py)"]
+        ui["<b>User interface</b><br/>Filters, dish cards, pop-up,<br/>table and chart"]
+        loader["<b>CSV loader</b><br/>Reads and checks<br/>the dish list"]
+        scoring["<b>Virality scoring</b><br/>Gives each dish<br/>a 0–100 score"]
+        votes["<b>Votes and verdicts</b><br/>Saves thumbs and<br/>compares them with hype"]
+        photos["<b>Photo lookup</b><br/>Finds a photo by<br/>dish name"]
+    end
+
+    subgraph files["Files on disk"]
+        csv[("Dish list<br/>data/dishes.csv")]
+        db[("Votes, SQLite<br/>data/ratings.db")]
+        images[("Dish photos<br/>images/")]
+    end
+
+    visitor -->|"filters and votes"| ui
+    ui -->|"get dishes"| loader
+    ui -->|"score dishes"| scoring
+    ui -->|"save vote, get verdicts"| votes
+    ui -->|"get photo"| photos
+    loader -->|"reads"| csv
+    votes -->|"reads and writes"| db
+    photos -->|"reads"| images
+
+    classDef component fill:#DCFCE7,stroke:#16A34A,color:#052E16
+    classDef store fill:#F1F5F9,stroke:#64748B,color:#0F172A
+    classDef person fill:#0B1F13,stroke:#22C55E,color:#FFFFFF
+    class ui,loader,scoring,votes,photos component
+    class csv,db,images store
+    class visitor person
+    style app fill:#FFFFFF,stroke:#16A34A,color:#052E16
+    style files fill:#FFFFFF,stroke:#64748B,color:#0F172A
